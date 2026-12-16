@@ -1,0 +1,186 @@
+/* Estes painéis viram texturas. O tamanho depende da distância da cadeira, não do viewport 2D. */
+body.vr {
+  --ink: #1b252c; --muted: #485761; --accent: #de5340; --accent-ink: #a63526;
+  --accent-wash: #ffebe7; --holo: #ff6f5e; --surface: #fff; --surface-2: #f2f5f6;
+  --line: #d6dad9; --font: "Jost", system-ui, sans-serif;
+}
+body.vr :is(#panel, #hud-cal, #hud-bau) {
+  inset: 0 auto auto 0; width: 620px; height: 570px; max-height: none;
+  padding: 0; border: 0; border-radius: 0; overflow: hidden;
+  display: flex; flex-direction: column; transition: none; transform: none;
+  background: var(--surface); box-shadow: none; backdrop-filter: none;
+  font: 18px/1.36 var(--font); color: var(--ink); overflow-wrap: anywhere;
+}
+/* A textura continua sendo medida mesmo com o HTML de origem invisível na simulação. */
+body.mesa-teste :is(#panel, #hud-cal, #hud-bau, #tray, #dock, #hint, #toasts) { opacity: 0; pointer-events: none; }
+body.mesa-teste :is(#panel, #hud-cal, #hud-bau) * { pointer-events: auto; }
+body.mesa-teste :is(#panel, #hud-cal, #hud-bau) { left: -2400px; }
+body.vr :is(.p-head, .bau-head, .cal-head) {
+  gap: 12px; padding: 12px 22px; flex-wrap: nowrap;
+}
+body.vr :is(.p-head, .bau-head, .cal-head) h2 {
+  font-size: 28px; line-height: 1.12; letter-spacing: -.01em; flex: 1;
+}
+body.vr .icon-btn { background: var(--surface-2); color: var(--ink); }
+body.vr .icon-btn, body.vr :is(.p-head, .bau-head, .cal-head) .icon-btn {
+  width: 52px; height: 52px; font-size: 30px; border-radius: 26px;
+}
+body.vr .icone-sala { display: block; width: 44px; height: 44px; }
+body.vr #panel:has(> .tabs) .p-head { padding-bottom: 0; }
+body.vr #panel > .tabs { padding: 0 22px; gap: 8px; }
+body.vr #panel > .tabs button {
+  min-height: 52px; padding: 8px; font-size: 18px; border-bottom-width: 3px;
+}
+body.vr #panel > .tabs button.on { font-weight: 650; }
+body.vr :is(.p-body, .bau-detail, .kanban, .agenda-vr) { padding: 20px 24px 26px; overflow: hidden auto; min-height: 0; scrollbar-width: none; }
+body.vr :is(.p-body, .bau-detail, .agenda-vr) { background: var(--surface); }
+body.vr :is(.p-body, .bau-detail) h3 { font-size: 20px; letter-spacing: normal; margin: 18px 0 8px; text-transform: none; color: var(--ink); }
+body.vr :is(.p-body, .bau-detail) h3:first-child { margin-top: 0; }
+body.vr .row { gap: 10px; }
+body.vr :is(.small, .hist, .kv, .ref, .detail-box, .bars, .feed-item .meta, .tbl) { font-size: 17px; }
+body.vr :is(.tag, .status, .tbl th, .controls label, .chip) { font-size: 15px; white-space: normal; }
+body.vr .kv { grid-template-columns: 122px minmax(0,1fr); gap: 9px; }
+body.vr .hist { list-style: none; padding: 0; }
+body.vr .hist li + li { margin-top: 6px; }
+body.vr .mini-thumbs img { width: 60px; height: 76px; }
+body.vr .btn, body.vr .btn.small, body.vr label.check {
+  min-height: 52px; padding: 10px 16px; border-radius: 13px; font-size: 18px;
+  font-weight: 550; white-space: normal; line-height: 1.2; max-width: 100%;
+}
+body.vr .btn.primary { color: #211e1e; background: #ff806e; border-color: #ff806e; font-weight: 700; }
+body.vr .btn.on { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); }
+body.vr .chip button { width: 46px; height: 46px; font-size: 24px; }
+body.vr :is(input[type=text], textarea, select) { min-height: 52px; font-size: 18px; }
+body.vr .controls { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+body.vr .controls:first-child { margin-top: 0; }
+body.vr .filtros-escuta { grid-template-columns: repeat(3, minmax(0,1fr)); }
+body.vr .filtros-escuta .escolha { padding-inline: 10px; }
+body.vr .controls label { gap: 5px; }
+body.vr .controls .check { color: var(--ink); }
+body.vr .vr-nao, body.vr select[data-vr], body:not(.vr) :is(.opts-vr,.so-vr) { display: none !important; }
+.opts-vr { display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
+.opts-vr .btn { text-align: left; }
+.opts-vr .escolha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.opts-vr .alternativas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+body.vr #hud-bau:not(.compact) { width: 820px; }
+body.vr .bau-head .grow { display: none; }
+body.vr .bau-body { flex-direction: row; }
+body.vr .kanban { display: block; height: auto; flex: 0 0 290px; padding: 12px 14px 20px; background: #f2f5f6; }
+body.vr .col { display: block; padding: 0; overflow: visible; background: none; }
+body.vr .col-h { font-size: 18px; padding: 10px 4px; color: var(--ink); }
+body.vr .kcard { padding: 12px; border: 1px solid transparent; margin-bottom: 8px; border-radius: 13px; }
+body.vr .kcard.on { background: var(--accent-wash); border-color: var(--accent); }
+body.vr .kcard .t { font-size: 18px; }
+body.vr .kcard .m { font-size: 15px; margin-top: 8px; }
+body.vr .bau-detail { flex: 1; min-width: 0; }
+body.vr .entrega { padding: 16px; }
+body.vr .entrega h4 { font-size: 24px; line-height: 1.2; }
+body.vr .agenda-vr { flex: 1; display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+.agenda-vr > * { flex-shrink: 0; }
+.dia-vr { display: grid; grid-template-columns: 68px 1fr 24px; align-items: center; text-align: left; gap: 16px;
+  padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: #fff; font-size: 19px; line-height: 1.25; }
+.dia-vr.on { border-radius: 14px; border: 2px solid var(--accent); background: var(--accent-wash); }
+.dia-vr time { text-align: center; font-size: 16px; border-right: 1px solid var(--line); padding-right: 12px; }
+.dia-vr time b { display: block; font-size: 26px; }
+.dia-vr small { display: block; font-size: 16px; color: var(--muted); }
+.dia-vr strong { font-size: 26px; }
+body.vr .cal-detail { margin: 0; padding: 16px; }
+body.vr .cal-detail .row { margin-top: 8px; }
+body.vr .data-vr { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+body.vr .bau-head .btn:not(.primary) { color: var(--ink); }
+body.vr .link-cal { display: inline-block; padding: 13px; background: var(--surface-2); color: var(--accent-ink); border-radius: 12px; }
+body.vr .variante { flex: 1; height: 76px; background: #fff; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+/* A matriz de oito colunas da página vira uma lista por assunto no visor. */
+body.vr .matriz thead { display: none; }
+body.vr :is(.matriz, .matriz tbody, .matriz tr, .matriz td) { display: block; }
+body.vr .matriz td:first-child { font-weight: 650; padding-top: 16px; }
+body.vr .matriz td.num { border-bottom-color: white; border-radius: 6px; display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; text-align: left; }
+
+/* Escolha na página do visor. O navegador compõe a imagem das câmeras na sessão. */
+#modos-xr:not([hidden]) {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 17;
+  display: flex; gap: 6px; padding: 6px; border-radius: 22px; background: #fff;
+  width: min(500px, calc(100% - 24px)); font: 600 17px/1.2 Jost, var(--font);
+}
+#modos-xr button {
+  flex: 1; cursor: pointer; display: flex; text-align: left; align-items: center; gap: 10px;
+  border: 1px solid transparent; padding: 12px; border-radius: 16px; background: #f3f5f6;
+}
+#modos-xr button:last-of-type { flex: 1.25; }
+#modos-xr button:enabled:is(:hover,:focus-visible) { border-color: #f26652; background: #fff0ec; }
+#modos-xr svg { width: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#modos-xr small { display: block; margin-top: 3px; font: 450 14px/1.25 Jost, var(--font); color: #465660; }
+#modos-xr button:disabled { color: #717980; background: transparent; cursor: default; }
+#modos-xr[aria-busy] { pointer-events: none; }
+#modos-xr output:not(:empty) {
+  position: absolute; bottom: calc(100% + 8px); left: 0; width: 100%; padding: 12px;
+  background: #fff; border-radius: 14px; text-align: center; font-size: 15px;
+}
+body:has(#modos-xr:not([hidden])) #hint, body.vr #modos-xr:not([hidden]),
+#bancada-ra, #simulacao-ra, .modo-ra #btn-landscape { display: none; }
+body:has(#tray:not(.hidden)) #modos-xr { bottom: 100px; }
+body:has(#hud-bau:not(.hidden,.compact)) #modos-xr { bottom: auto; top: 68px; }
+@media (max-width: 560px) {
+  #modos-xr:not([hidden]) { flex-direction: column; }
+}
+body.mesa-teste.modo-ra { background: #cad3d7; }
+body.mesa-teste.modo-ra #simulacao-ra { display: block; padding: 10px 14px; }
+body.modo-ra #bancada-ra {
+  position: fixed; top: 0; left: -2200px; display: flex; gap: 7px; align-items: center;
+  font: 600 22px Jost, var(--font); padding: 7px; background: white; width: max-content;
+}
+#bancada-ra button {
+  border: 0; min-width: 58px; height: 58px; border-radius: 16px;
+  background: #edf1f3; color: #233644; font: inherit; padding: 0 15px;
+}
+#bancada-ra span { margin: 0 4px 0 12px; }
+#bancada-ra button.on { background: #273f50; color: white; }
+#bancada-ra #missao-ra { background: #ffe8e3; color: #9c3829; }
+#bancada-ra #sair-ra { background: white; }
+
+/* No visor, a decisão fica acessível enquanto o conteúdo do pedido rola. */
+body.vr .conteudo-pedido { flex: 1; min-width: 0; border: 0; }
+body.vr .titulo-pedido { font-size: 22px; line-height: 1.2; }
+body.vr .bau-detail .pedido-topo h3 { margin: 0; font-size: 23px; }
+body.vr .atalhos-pedido { gap: 9px; margin: 12px 0; }
+body.vr .atalhos-pedido .btn { border: 0; text-align: left; }
+body.vr .atalhos-pedido .btn.on { background: var(--accent-wash); }
+body.vr #draft-pedido { min-height: 76px; border-radius: 12px; padding: 11px 14px; }
+body.vr .acoes-pedido { flex: none; padding: 12px 24px; gap: 10px; }
+body.vr .acoes-pedido .btn { padding-inline: 12px; }
+body.vr .acoes-pedido .ghost { margin-right: auto; border-color: transparent; color: var(--muted); }
+body.vr .entrega:first-child { padding: 0; border: 0; margin: 0; }
+body.vr .entrega .kv { margin: 16px 0; }
+body.vr .entrega .kv dd { padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+body.vr .entrega .kv dt { font-weight: 550; }
+body.vr .col-h > span:last-child { color: var(--muted); }
+body.vr .kcard .tag { border: 0; background: transparent; padding: 0; }
+
+/* Controles e leitura de evidências */
+body.vr .filtros-janela { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+body.vr .filtros-janela > button { flex: none; }
+body.vr .resumo-feed { margin: 12px 0 16px; }
+body.vr .feed-item { grid-template-columns: 92px minmax(0, 1fr); padding: 18px 0; gap: 16px; }
+body.vr .feed-item.sel { background: var(--accent-wash); margin-inline: -12px; padding-inline: 12px; border-radius: 14px; }
+body.vr .feed-item .thumb { width: 92px; height: 120px; border-radius: 12px; }
+body.vr .feed-item .cap { font-size: 20px; }
+body.vr .feed-item .meta { margin: 5px 0 10px; }
+body.vr .feed-item .acts { margin-top: 12px; gap: 10px; }
+body.vr .feed-item .acts .btn { padding-inline: 12px; }
+body.vr .feed-item .acts .ghost { border-color: transparent; color: var(--accent-ink); }
+body.vr .tag { padding: 2px 7px; }
+body.vr .pilar { min-height: 64px; padding: 12px 4px; gap: 14px; }
+body.vr .pilar .dot { width: 13px; height: 13px; }
+body.vr .canal { padding-block: 10px; }
+body.vr .hist li { border-left: 3px solid #ec9e90; padding-left: 12px; }
+body.vr .mencoes { padding: 12px 18px 18px; background: var(--surface-2); border: 0; border-radius: 16px; }
+body.vr .mencoes .hero-num { font-weight: 650; font-size: 32px; }
+body.vr .bars { gap: 9px 14px; font-variant-numeric: tabular-nums; }
+body.vr .bar-track, body.vr .bar-fill { height: 9px; border-radius: 5px; }
+body.vr .bar-track { background: #e0e6e8; }
+body.vr .bars .num { font-weight: 600; text-align: right; }
+body.vr .opts-vr .escolha { background: #f1f4f5; border-color: transparent; }
+body.vr .opts-vr .escolha[aria-expanded=true] { border-color: var(--accent); background: white; }
+body.vr .grupo-arena .btn { flex: 1; }
+body.vr .variantes-topo { margin: 12px 0 8px; }
+body.vr .variantes-topo h3 { margin: 0; }

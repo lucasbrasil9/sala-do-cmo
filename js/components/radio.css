@@ -1,0 +1,51 @@
+/* Rádio. As marcas do mostrador também aparecem na textura do visor. */
+.radio { font: 500 17px/1.2 Jost, var(--font); --tecla: 44px; --gap: 9px; }
+.radio button {
+  font: inherit; color: #213744; background: #edf1f3; cursor: pointer;
+  padding: 0 14px; min-height: var(--tecla); border-radius: 12px; border: 0;
+  transition: background-color .15s, transform .15s;
+}
+.radio button:hover { background-color: #dae4e9; }
+.radio button:active { transform: scale(.98); }
+.radio button:disabled { opacity: .45; }
+.radio-linha, .radio .estacoes button { display: flex; align-items: center; gap: var(--gap); }
+.radio .sintonia { background: #203843; color: white; border-radius: 16px; padding: 14px 18px 10px; }
+.radio .sintonia .radio-linha { justify-content: space-between; }
+.radio small { color: #495f6b; font-size: .85em; font-weight: 450; }
+.radio .sintonia small { color: #cce0e6; }
+.radio .sintonia strong { display: block; font-size: 1.45em; font-weight: 550; }
+.radio .sintonia button { font-weight: 650; background: #ff947e; color: #321d19; min-width: 23%; }
+.radio .sintonia button:hover { background: #ffae9d; }
+.radio .escala { display: flex; justify-content: space-between; align-items: end; height: 22px; margin-top: 7px; }
+.radio .escala i { background: #9db4b8; width: 2px; height: 6px; }
+.radio .escala i:nth-child(4n+1) { height: 13px; }
+.radio .escala i.agulha { background: #ff947e; width: 4px; height: 22px; }
+.radio .estacoes { margin: 12px 0; }
+.radio .estacoes button { width: 100%; padding-inline: 12px; background: transparent; text-align: left; }
+.radio .estacoes button:hover { background: #edf1f3; }
+.radio .estacoes [aria-pressed=true] { color: #962e1e; background: #ffe8e3; }
+.radio .estacoes span { flex: 1; font-weight: 600; }
+.radio .volume { padding-top: 10px; border-top: 1px solid var(--line); }
+.radio .volume span { flex: 1; }
+.radio .volume b { width: 3em; text-align: center; font-variant-numeric: tabular-nums; }
+.radio .volume button { width: var(--tecla); padding: 0; font-size: 1.3em; }
+.radio .opcoes-som { margin: 12px 0; }
+.radio .opcoes-som button { flex: 1; display: flex; justify-content: space-between; align-items: center; }
+.radio .opcoes-som b { font-size: .9em; }
+.radio .opcoes-som [aria-pressed=true] b { color: #13614f; }
+.radio .mudo { width: 100%; color: #263d48; background: white; border: 1px solid #bccbd2; }
+.radio .mudo[aria-pressed=true] { color: white; background: #203843; }
+body.vr .radio { --tecla: 52px; font-size: 21px; }
+body.vr #panel:has(.radio) .p-body { padding: 10px 20px; }
+body.vr .radio .estacoes, body.vr .radio .opcoes-som { margin: 8px 0; }
+@media (max-width: 460px) {
+  body:not(.vr) #panel:has(.radio) { height: min(530px, calc(100dvh - 80px)); }
+  body:not(.vr) .radio { font-size: 16px; --gap: 6px; }
+  body:not(.vr) .radio .estacoes button { padding-inline: 6px; }
+  body:not(.vr) .radio .opcoes-som button { padding-inline: 9px; }
+}
+body:not(.vr) #panel:has(.radio) { max-height: 560px; }
+@media (prefers-reduced-motion: reduce) {
+  .radio button { transition: none; }
+  .radio button:active { transform: none; }
+}
